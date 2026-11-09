@@ -1,24 +1,37 @@
 <script setup lang="ts">
-import type { ICollectionEvents } from "../../../interfaces/catalogue";
+import { computed } from "vue";
+import type {
+  ICollectionEvents,
+  IOntologyNode,
+} from "../../../interfaces/catalogue";
+import { mergeOntologyTerms } from "../../utils/ontologyDetails";
 import ListCollapsible from "../ListCollapsible.vue";
 import ValueOntology from "../../../../tailwind-components/app/components/value/Ontology.vue";
 import ContentBlock from "../../../../tailwind-components/app/components/content/ContentBlock.vue";
 
-const { collectionEvents } = defineProps<{
+const props = defineProps<{
   title: string;
   description?: string;
   collectionEvents?: ICollectionEvents[];
+  areasOfInformation?: IOntologyNode[];
 }>();
 
-const dataCategories = collectionEvents
-  ?.flatMap((c) => c.dataCategories)
-  .filter((e) => e !== undefined);
-const sampleCategories = collectionEvents
-  ?.flatMap((c) => c.sampleCategories)
-  .filter((e) => e !== undefined);
-const areasOfInformation = collectionEvents
-  ?.flatMap((c) => c.areasOfInformation)
-  .filter((e) => e !== undefined);
+const dataCategories = computed(() =>
+  mergeOntologyTerms(
+    ...(props.collectionEvents ?? []).map((c) => c.dataCategories)
+  )
+);
+const sampleCategories = computed(() =>
+  mergeOntologyTerms(
+    ...(props.collectionEvents ?? []).map((c) => c.sampleCategories)
+  )
+);
+const areasOfInformation = computed(() =>
+  mergeOntologyTerms(
+    props.areasOfInformation,
+    ...(props.collectionEvents ?? []).map((c) => c.areasOfInformation)
+  )
+);
 </script>
 
 <template>
@@ -26,10 +39,9 @@ const areasOfInformation = collectionEvents
     :title="title"
     :description="description"
     v-if="
-      collectionEvents &&
-      (dataCategories?.length ||
-        sampleCategories?.length ||
-        areasOfInformation?.length)
+      dataCategories?.length ||
+      sampleCategories?.length ||
+      areasOfInformation?.length
     "
   >
     <div class="grid gap-[45px] mt-7.5">

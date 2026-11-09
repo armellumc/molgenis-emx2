@@ -19,6 +19,21 @@ export default gql`
       }
       label
       description
+      ontologyTermURI
+      vocabularies {
+        name
+        code
+        codesystem
+        ontologyTermURI
+        definition
+      }
+      keywords {
+        name
+        code
+        codesystem
+        ontologyTermURI
+        definition
+      }
       unit {
         name
       }

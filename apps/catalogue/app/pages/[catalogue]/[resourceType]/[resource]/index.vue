@@ -129,6 +129,7 @@ const resourceQuery = `
       recordTrigger
       populationOncologyTopology ${moduleToString(ontologyFragment)}
       populationOncologyMorphology ${moduleToString(ontologyFragment)}
+      areasOfInformation ${moduleToString(ontologyFragment)}
       inclusionCriteria ${moduleToString(ontologyFragment)}
       otherInclusionCriteria
       exclusionCriteria ${moduleToString(ontologyFragment)}
@@ -422,7 +423,6 @@ const tocItems = computed(() => {
   }
 
   const showAvailableDataAndSample = computed(() => {
-    if (!resource.value?.collectionEvents) return false;
     const dataCategories = resource.value?.collectionEvents
       ?.flatMap((c) => c.dataCategories)
       .filter((e) => e !== undefined);
@@ -432,10 +432,11 @@ const tocItems = computed(() => {
     const areasOfInformation = resource.value?.collectionEvents
       ?.flatMap((c) => c.areasOfInformation)
       .filter((e) => e !== undefined);
-    return (
-      (dataCategories?.length ||
+    return Boolean(
+      dataCategories?.length ||
         sampleCategories?.length ||
-        areasOfInformation?.length) > 0
+        resource.value?.areasOfInformation?.length ||
+        areasOfInformation?.length
     );
   });
 
@@ -798,10 +799,11 @@ const showPopulation = computed(
         </ContentBlockContact>
 
         <ContentBlockData
-          v-if="resource?.collectionEvents"
+          v-if="resource"
           id="AvailableData"
           title="Available Data &amp; Samples"
           :collectionEvents="resource?.collectionEvents"
+          :areasOfInformation="resource?.areasOfInformation"
         />
 
         <TableContent

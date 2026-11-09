@@ -21,6 +21,7 @@ export interface ITreeNode {
 
 export interface IOntologyNode extends ITreeNode {
   code?: string;
+  codesystem?: string;
   definition?: string;
   ontologyTermURI?: string;
   order?: number;
@@ -1816,6 +1817,7 @@ export interface IVariables extends IMgTableClass {
   label?: string;
   description?: string;
   originalLanguageDescription?: string;
+  ontologyTermURI?: string;
   collectionEvent?: ICollectionEvents[];
   format?: IOntologyNode;
   unit?: IOntologyNode;

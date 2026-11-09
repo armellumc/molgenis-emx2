@@ -6,6 +6,7 @@ import type { IDefinitionListItem } from "../../interfaces/types";
 import datasetGql from "../gql/datasetDetails";
 import ContentBlockModal from "../../../tailwind-components/app/components/content/ContentBlockModal.vue";
 import CatalogueItemList from "./CatalogueItemList.vue";
+import { ontologyIdentifierItems } from "../utils/ontologyDetails";
 
 const config = useRuntimeConfig();
 const schema = config.public.schema as string;
@@ -41,8 +42,14 @@ if (dataset.value.label) {
 if (dataset.value.unitOfObservation) {
   items.push({
     label: "Unit of observation",
-    content: dataset.value.numberOfParticipants,
+    content: dataset.value.unitOfObservation,
+    type: "ONTOLOGY",
   });
+  items.push(
+    ...ontologyIdentifierItems("Unit of observation", [
+      dataset.value.unitOfObservation,
+    ])
+  );
 }
 
 if (dataset.value.keywords) {
@@ -51,6 +58,7 @@ if (dataset.value.keywords) {
     content: dataset.value.keywords,
     type: "ONTOLOGY",
   });
+  items.push(...ontologyIdentifierItems("Keyword", dataset.value.keywords));
 }
 
 if (dataset.value.numberOfRows) {

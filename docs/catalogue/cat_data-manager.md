@@ -158,6 +158,13 @@ The variables making up the tables specified in the *Tables* sheet are defined i
 _Table 2. Description of the columns that can be filled out for Variables. \*: mandatory;
 <a id="v1">1</a>: contact [*molgenis support*](mailto:support@molgenis.org) to add Vocabularies, Keywords, Repeat units, or Units._
 
+The catalogue displays table keywords and observation targets, and variable topics,
+vocabularies and ontology or terminology references in their respective detail panels.
+Term codes and references are shown when present. Collection-level and collection-event
+areas of information are combined in the available-data section and are searchable.
+Use a specific concept URI only when it defines the variable; a vocabulary or a link
+to a coding-system website does not by itself establish a concept or an OMOP mapping.
+
 ### *Variable values* sheet
 
 The coding of categorical variables is defined in the *Variable values* sheet. This sheet is optional, but it is

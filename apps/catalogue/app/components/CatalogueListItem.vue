@@ -29,6 +29,7 @@
           v-if="row.type === 'LINK'"
           class="text-link text-body-base hover:underline"
           target="_blank"
+          rel="noopener noreferrer"
           :href="row.url"
           >{{ row.label }}</a
         >
@@ -42,6 +43,7 @@
       v-else-if="item.type === 'LINK'"
       class="text-link text-body-base hover:underline"
       target="_blank"
+      rel="noopener noreferrer"
       :href="item.content.url"
     >
       {{ item.content.label }}</a

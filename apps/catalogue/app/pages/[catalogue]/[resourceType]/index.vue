@@ -155,18 +155,6 @@ pageFilterTemplate = pageFilterTemplate.concat([
     conditions: [],
   },
   {
-    id: "sampleCategories",
-    config: {
-      label: "Sample categories",
-      type: "ONTOLOGY",
-      ontologyTableId: "SampleCategories",
-      ontologySchema: "CatalogueOntologies",
-      columnId: "sampleCategories",
-      filterTable: "collectionEvents",
-    },
-    conditions: [],
-  },
-  {
     id: "areasOfInformation",
     config: {
       label: "Areas of information",

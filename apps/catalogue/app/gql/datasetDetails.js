@@ -16,10 +16,16 @@ export default gql`
       unitOfObservation {
         name
         code
+        codesystem
+        ontologyTermURI
+        definition
       }
       keywords {
         name
         code
+        codesystem
+        ontologyTermURI
+        definition
       }
       numberOfRows
       mappedTo {

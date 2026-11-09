@@ -13,6 +13,7 @@ import BreadCrumbs from "../../../../../tailwind-components/app/components/Bread
 import ContentBlocks from "../../../../../tailwind-components/app/components/content/ContentBlocks.vue";
 import ContentBlock from "../../../../../tailwind-components/app/components/content/ContentBlock.vue";
 import CatalogueItemList from "../../../components/CatalogueItemList.vue";
+import { variableOntologyItems } from "../../../utils/ontologyDetails";
 import HarmonisationListPerVariable from "../../../components/harmonisation/HarmonisationListPerVariable.vue";
 import HarmonisationGridPerVariable from "../../../components/harmonisation/HarmonisationGridPerVariable.vue";
 import HarmonisationVariableDetails from "../../../components/harmonisation/VariableDetails.vue";
@@ -162,6 +163,7 @@ useHead({
                 content:
                   variable?.table?.resource.id + ' - ' + variable?.table?.name,
               },
+              ...variableOntologyItems(variable),
             ]"
           >
           </CatalogueItemList>

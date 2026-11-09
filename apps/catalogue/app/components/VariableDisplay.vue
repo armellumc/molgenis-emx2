@@ -9,6 +9,8 @@ import { computed } from "vue";
 import { buildFilterFromKeysObject } from "../../../metadata-utils/src";
 import ContentBlockModal from "../../../tailwind-components/app/components/content/ContentBlockModal.vue";
 import CatalogueItemList from "./CatalogueItemList.vue";
+import type { IDefinitionListItem } from "../../interfaces/types";
+import { variableOntologyItems } from "../utils/ontologyDetails";
 
 const config = useRuntimeConfig();
 const schema = config.public.schema as string;
@@ -40,7 +42,7 @@ const variable = computed(
 );
 
 const items = computed(() => {
-  const defaultItems = [
+  const defaultItems: IDefinitionListItem[] = [
     {
       label: "Label",
       content: variable.value.label || "-",
@@ -75,6 +77,8 @@ const items = computed(() => {
         variable.value.table.resource.id + " - " + variable.value.table.name,
     });
   }
+
+  defaultItems.push(...variableOntologyItems(variable.value));
 
   return defaultItems;
 });

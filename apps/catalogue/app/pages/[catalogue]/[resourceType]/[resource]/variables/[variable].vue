@@ -18,6 +18,7 @@ import PageHeader from "../../../../../../../tailwind-components/app/components/
 import BreadCrumbs from "../../../../../../../tailwind-components/app/components/BreadCrumbs.vue";
 import SideNavigation from "../../../../../components/SideNavigation.vue";
 import CatalogueItemList from "../../../../../components/CatalogueItemList.vue";
+import { variableOntologyItems } from "../../../../../utils/ontologyDetails";
 
 import {
   useQueryParams,
@@ -181,6 +182,7 @@ useHead({
                 label: 'Table',
                 content: variable?.table?.name,
               },
+              ...variableOntologyItems(variable),
             ]"
           >
           </CatalogueItemList>
