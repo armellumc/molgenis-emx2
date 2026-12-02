@@ -7,6 +7,8 @@ out
 dist
 /*.jar
 
+/utils
+
 .DS_Store
 .idea
 target/
@@ -91,3 +93,5 @@ apps/**/.nuxtrc
 .plan
 
 fairmapper-output-*/
+# ELAN server deployment files (kept local, not committed)
+/deploy/

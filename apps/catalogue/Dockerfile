@@ -13,42 +13,14 @@ WORKDIR /
 ## Copy the files need from the contaxt into to image
 COPY ./.output /.output
 
-# Expose $PORT on container.
-# We use a varibale here as the port is something that can differ on the environment.
-EXPOSE $PORT
+# Default port; override NUXT_PORT when running the container if needed.
+EXPOSE 3000
 
 # Set host to localhost / the docker image
 ENV NUXT_HOST=0.0.0.0
 
 # Set app port
-ENV NUXT_PORT=$PORT
-
-# Set the catalogue schema
-ENV NUXT_PUBLIC_SCHEMA=$NUXT_PUBLIC_SCHEMA
-
-# Set the base url
-ENV NUXT_PUBLIC_API_BASE=$NUXT_PUBLIC_API_BASE
-
-# Set the theme name
-ENV NUXT_PUBLIC_EMX2_THEME=$NUXT_PUBLIC_EMX2_THEME
-
-# Set the logo name 
-ENV NUXT_PUBLIC_EMX2_LOGO=$NUXT_PUBLIC_EMX2_LOGO
-
-# Set the site title
-ENV NUXT_PUBLIC_SITE_TITLE=$NUXT_PUBLIC_SITE_TITLE
-
-# Set feature flag for cohort only app
-ENV NUXT_PUBLIC_COHORT_ONLY=$NUXT_PUBLIC_COHORT_ONLY
-
-# Optional analytics key
-ENV NUXT_PUBLIC_ANALYTICS_KEY=$NUXT_PUBLIC_ANALYTICS_KEY
-
-# Optional name of analytics provider (for example: "google-analytics" or "site-improve")
-ENV NUXT_PUBLIC_ANALYTICS_PROVIDER=$NUXT_PUBLIC_ANALYTICS_PROVIDER
-
-# Optional domain for analytics provider
-ENV NUXT_PUBLIC_ANALYTICS_DOMAIN=$NUXT_PUBLIC_ANALYTICS_DOMAIN
+ENV NUXT_PORT=3000
 
 ## Start the server
 CMD node .output/server/index.mjs

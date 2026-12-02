@@ -34,6 +34,12 @@ const menu = [
         link: `/all/networks`,
       },
   {
+    label: "Data quality dashboard",
+    link: `/apps/elanDQdashboard/?schema=${encodeURIComponent(
+      config.public.schema as string
+    )}`,
+  },
+  {
     label: "Add data",
     link: "/" + config.public.schema + "/pages/#/data-manager-portal",
   },

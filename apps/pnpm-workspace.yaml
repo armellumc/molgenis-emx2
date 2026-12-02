@@ -5,6 +5,7 @@ packages:
   - helloworld
   - settings
   - central
+  - elanDQdashboard
   - schema
   - tables
   - updownload

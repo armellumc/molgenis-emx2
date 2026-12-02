@@ -44,13 +44,21 @@ export default {
   },
   computed: {
     menuItems() {
+      const menu = this.menu.some(
+        (item) => item.href === "/apps/elanDQdashboard/"
+      )
+        ? this.menu
+        : [
+            ...this.menu,
+            { label: "Data quality dashboard", href: "/apps/elanDQdashboard/" },
+          ];
       if (this.session && this.session.admin) {
         return [
-          ...this.menu,
+          ...menu,
           { label: "Admin", href: "/apps/central/#/admin", role: "Admin" },
         ];
       } else {
-        return this.menu;
+        return menu;
       }
     },
   },

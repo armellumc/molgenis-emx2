@@ -23,3 +23,20 @@ test("should show variables in menu if there are variables", async ({
   await page.getByRole("button", { name: "More" }).hover();
   await page.locator("li").filter({ hasText: "Variables" });
 });
+
+test("links to the data quality dashboard from global and catalogue menus", async ({
+  page,
+  goto,
+}) => {
+  for (const path of ["/", "/all"]) {
+    await goto(path, { waitUntil: "hydration" });
+    const link = page
+      .locator('header a[href^="/apps/elanDQdashboard/?schema="]')
+      .first();
+    await expect(link).toHaveText("Data quality dashboard");
+    const href = await link.getAttribute("href");
+    expect(
+      new URL(href as string, "http://example.test").searchParams.get("schema")
+    ).toBeTruthy();
+  }
+});

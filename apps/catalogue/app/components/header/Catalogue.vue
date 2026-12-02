@@ -89,6 +89,13 @@ if (cohortOnly.value) {
   });
 }
 
+menu.push({
+  label: "Data quality dashboard",
+  link: `/apps/elanDQdashboard/?schema=${encodeURIComponent(
+    config.public.schema as string
+  )}`,
+});
+
 if (!cohortOnly.value) {
   menu.push({
     label: "Other catalogues",
